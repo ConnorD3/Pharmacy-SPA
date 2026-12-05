@@ -94,7 +94,7 @@ function changeContent(page) {
 				</p>
 				<span id="email-error" aria-live="polite"></span>
 				<span id="card-error" aria-live="polite"></span>
-				<form> 
+				<form id="signup-form" novalidate>
 				<label for="f-name">First name:</label> 
 				<input type="text" id="f-name" placeholder="First Name" required>
 				<label for="l-name">Last name:</label> 
