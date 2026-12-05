@@ -120,5 +120,6 @@ function changeContent(page) {
 				
 			`;
 			break;
+		changeContent('home');
 	}
 }
