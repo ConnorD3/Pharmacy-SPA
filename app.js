@@ -1,24 +1,11 @@
 function changeContent(page) {
 	var contentDiv = document.getElementById('content');
 	switch (page) {
-		case 'home':
-		default:
-			contentDiv.innerHTML = `
-				<h2>
-					Welcome to CrissCross Pharmacy!
-				</h2>
-				<img src="ccpharm.png">
-				<p>
-					Please explore our various services and offerings:
-				</p>
-				
-			`;
-			break;
 		case 'appointment':
 			contentDiv.innerHTML = `
 				<h2>Need an appointment? Book here!</h2>
 				<section aria-labelledby="notice-time">
-					  <h3 id="notice-time">Notice</h2>
+					  <h3 id="notice-time">Notice</h3>
 					  <p>Appointment can be booked between the hours of 10 AM and 4 PM.</p>
 				</section>
 				<label for="date-form">Please enter the date of your appointment.</label>
@@ -90,7 +77,7 @@ function changeContent(page) {
 						  <option>3:30 PM</option>
 						  <option>4:00 PM</option>
 					</select>
-					<label for="date-button">Submit your appointment date</label>
+					<label for="date-button">Submit your  date</label>
 					<button type="submit" id="date-button">Submit</button>
 				</form>`;
 				document.getElementById('date-form').addEventListener('submit', function(event) {
@@ -120,8 +107,18 @@ function changeContent(page) {
 				<button type="submit">Send Message</button> 
 				</form>`;
 			break;
-
+		case 'home':
 		default:
-			contentDiv.innerHTML = '<h2>Page not found!</h2>';
+			contentDiv.innerHTML = `
+				<h2>
+					Welcome to CrissCross Pharmacy!
+				</h2>
+				<img src="ccpharm.png">
+				<p>
+					Please explore our various services and offerings:
+				</p>
+				
+			`;
+			break;
 	}
 }
