@@ -2,33 +2,16 @@ function changeContent(page) {
 	var contentDiv = document.getElementById('content');
 	switch (page) {
 		case 'home':
+		default:
 			contentDiv.innerHTML = `
 				<h2>
 					Welcome to CrissCross Pharmacy!
 				</h2>
+				<img src="ccpharm.png">
 				<p>
 					Please explore our various services and offerings:
 				</p>
-				<div class="link-container">
-					<div class="service-card background-image" style="background-image: url(&quot;&quot;);">
-						<div class="box-icon">
-							<img decoding="async" src="" alt="pharmacy 3">
-						</div>
-						<h3 class="box-title title">
-							<a href="">Prescribing Services</a>
-						</h3>
-						<a href="" class="">Read More</a>
-					</div>
-					<div class="service-card background-image" style="background-image: url(&quot;&quot;);">
-						<div class="box-icon">
-							<img decoding="async" src="https://whitecrossdispensary.com/wp-content/uploads/2022/08/pharmacy-3.png" alt="pharmacy 3">
-						</div>
-						<h3 class="box-title title">
-							<a href="">Prescribing Services</a>
-						</h3>
-						<a href="" class="">Read More</a>
-					</div>	
-				</div>	
+				
 			`;
 			break;
 		case 'appointment':
