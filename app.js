@@ -77,7 +77,7 @@ function changeContent(page) {
 						  <option>3:30 PM</option>
 						  <option>4:00 PM</option>
 					</select>
-					<label for="date-button">Submit your  date</label>
+					<label for="date-button">Submit your appointment date:</label>
 					<button type="submit" id="date-button">Submit</button>
 				</form>`;
 				document.getElementById('date-form').addEventListener('submit', function(event) {
@@ -90,7 +90,7 @@ function changeContent(page) {
 			contentDiv.innerHTML = 
 				`<h2>Sign-up</h2> 
 				<p>
-					Feel free to reach out to us!
+					Sign up here to take advantage of our news letters and prescription ordering service.
 				</p>
 				<span id="email-error" aria-live="polite"></span>
 				<span id="card-error" aria-live="polite"></span>
