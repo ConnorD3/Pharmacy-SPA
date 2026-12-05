@@ -116,9 +116,9 @@ function changeContent(page) {
 				  });
 				
 			break;
-		case 'order':
+		case 'signup':
 			contentDiv.innerHTML = 
-				`<h2>Contact Us</h2> 
+				`<h2>Sign-up</h2> 
 				<p>
 					Feel free to reach out to us!
 				</p> 
