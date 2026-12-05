@@ -91,21 +91,45 @@ function changeContent(page) {
 				`<h2>Sign-up</h2> 
 				<p>
 					Feel free to reach out to us!
-				</p> 
+				</p>
+				<span id="email-error" aria-live="polite"></span>
+				<span id="card-error" aria-live="polite"></span>
 				<form> 
-				<label for="name">Name:</label> 
-				<input type="text" id="name" name="name" 
-						placeholder="Your Name" required>
-				<label for="email">Email:</label> 
-				<input type="email" id="email" name="email" 
-						placeholder="Your Email" required>
-				<label for="message">Message:</label> 
-				<textarea id="message" name="message" 
-							placeholder="Your Message" 
-							rows="4" required>
-					</textarea>
-				<button type="submit">Send Message</button> 
+				<label for="f-name">First name:</label> 
+				<input type="text" id="f-name" placeholder="First Name" required>
+				<label for="l-name">Last name:</label> 
+				<input type="text" id="l-name" placeholder="Last Name" required>
+				<label for="email">Email:</label>
+				<span id="card-hint">Enter you email address</span>
+				<input type="email" id="email" placeholder="Your Email" required>
+				<label for="email">Health card number:</label> 
+				<span id="card-hint">Enter 10 digit health card number</span>
+				<input type="text" pattern="[0-9]{10}" id="card-num" placeholder="Health card number" aria-describedby="card-hint" required>
+				<button type="submit" id="sign-up-button">Sign-up</button> 
 				</form>`;
+			document.getElementById('sign-up-button').addEventListener('submit', function(event) {
+				const email-input = document.getElementById('email');
+  				const emailError = document.getElementById('email-error');
+				const card-input = document.getElementById('card-num');
+  				const cardError = document.getElementById('card-error');
+				   if (email-input.checkValidity()) {
+						event.preventDefault();
+				    	this.reset();
+					} else {
+					  emailError.textContent = 'Please enter a valid email address.';
+					   email-input.focus();
+					}
+					if (input.checkValidity()) {
+						cardError.textContent = 'Please enter a valid 10 digit health card number.';
+						card-input.focus();
+					} else {
+					  	event.preventDefault();
+				    	this.reset();
+					}
+ 
+				
+				
+				  });
 			break;
 		case 'home':
 		default:
