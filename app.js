@@ -107,29 +107,35 @@ function changeContent(page) {
 				<input type="text" pattern="[0-9]{10}" id="card-num" placeholder="Health card number" aria-describedby="card-hint" required>
 				<button type="submit" id="sign-up-button">Sign-up</button> 
 				</form>`;
-			document.getElementById('sign-up-button').addEventListener('submit', function(event) {
-				const email-input = document.getElementById('email');
-  				const emailError = document.getElementById('email-error');
-				const card-input = document.getElementById('card-num');
-  				const cardError = document.getElementById('card-error');
-				   if (email-input.checkValidity()) {
-						event.preventDefault();
-				    	this.reset();
-					} else {
-					  emailError.textContent = 'Please enter a valid email address.';
-					   email-input.focus();
-					}
-					if (input.checkValidity()) {
-						cardError.textContent = 'Please enter a valid 10 digit health card number.';
-						card-input.focus();
-					} else {
-					  	event.preventDefault();
-				    	this.reset();
-					}
- 
-				
-				
-				  });
+			document.getElementById('signup-form').addEventListener('submit', function(event) {
+			    event.preventDefault(); // Always stop default page reload first
+			
+			    const emailInput = document.getElementById('email');
+			    const emailError = document.getElementById('email-error');
+			    const cardInput = document.getElementById('card-num');
+			    const cardError = document.getElementById('card-error');
+			
+			    emailError.textContent = '';
+			    cardError.textContent = '';
+			
+			    let isValid = true;
+			
+			    if (!cardInput.checkValidity()) {
+			      cardError.textContent = 'Please enter a valid 10 digit health card number.';
+			      cardInput.focus();
+			      isValid = false;
+			    }
+
+			    if (!emailInput.checkValidity()) {
+			      emailError.textContent = 'Please enter a valid email address.';
+			      emailInput.focus();
+			      isValid = false;
+			    }
+			
+			    if (isValid) {
+			      this.reset();
+			    }
+			  });
 			break;
 		case 'home':
 		default:
