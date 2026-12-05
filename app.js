@@ -109,7 +109,7 @@ function changeContent(page) {
 					</select>
 					<label for="date-button">Submit your appointment date</label>
 					<button type="submit" id="date-button">Submit</button>
-				</form>';
+				</form>`;
 				document.getElementById('date-form').addEventListener('submit', function(event) {
 				    event.preventDefault();
 				    this.reset();
