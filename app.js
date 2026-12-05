@@ -120,6 +120,6 @@ function changeContent(page) {
 				
 			`;
 			break;
-		changeContent('home');
+		
 	}
-}
+}changeContent('home');
