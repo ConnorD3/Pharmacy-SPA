@@ -106,7 +106,19 @@ function changeContent(page) {
 				<span id="card-hint">Enter 10 digit health card number</span>
 				<input type="text" pattern="[0-9]{10}" id="card-num" placeholder="Health card number" aria-describedby="card-hint" required>
 				<button type="submit" id="sign-up-button">Sign-up</button> 
-				</form>`;
+				</form>
+				<dialog id="submit-modal">
+		            <h3>Sign-up Successful!</h3>
+		            <p>Thank you for signing up for our newsletter and prescription service.</p>
+		            <button type="button" id="close-modal">Close</button>
+        		</dialog>`;
+			const modal = document.getElementById('success-modal');
+		    const closeButton = document.getElementById('close-modal');
+		
+		    closeButton.addEventListener('click', function() {
+		        modal.close();
+		    });
+			
 			document.getElementById('signup-form').addEventListener('submit', function(event) {
 			    event.preventDefault(); // Always stop default page reload first
 			
@@ -134,6 +146,9 @@ function changeContent(page) {
 			
 			    if (isValid) {
 			      this.reset();
+				  modal.showModal();
+				  const closeButton = document.getElementById('close-modal');
+				  closeButton.focus({ preventScroll: true });
 			    }
 			  });
 			break;
