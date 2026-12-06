@@ -2,90 +2,131 @@ function changeContent(page) {
 	var contentDiv = document.getElementById('content');
 	switch (page) {
 		case 'appointment':
-			contentDiv.innerHTML = `
-				<h2>Need an appointment? Book here!</h2>
-				<section aria-labelledby="notice-time">
-					  <h3 id="notice-time">Notice</h3>
-					  <p>Appointment can be booked between the hours of 10 AM and 4 PM.</p>
-				</section>
-				<label for="date-form">Please enter the date of your appointment.</label>
-				<form id="date-form">
-					<label for="app-month">Select a month:</label>
-					<select id="app-month" required>
-						  <option value="">-- Select a month --</option>
-						  <option>1</option>
-						  <option>2</option>
-						  <option>3</option>
-						  <option>4</option>
-						  <option>5</option>
-						  <option>6</option>
-						  <option>7</option>
-						  <option>8</option>
-						  <option>9</option>
-						  <option>10</option>
-						  <option>11</option>
-						  <option>12</option>
-					</select>
-					<label for="app-day">Select a day:</label>
-					<select id="app-day" required>
-						  <option value="">-- Select a day --</option>
-						  <option value="1">1</option>
-						  <option value="2">2</option>
-						  <option value="3">3</option>
-						  <option value="4">4</option>
-						  <option value="5">5</option>
-						  <option value="6">6</option>
-						  <option value="7">7</option>
-						  <option value="8">8</option>
-						  <option value="9">9</option>
-						  <option value="10">10</option>
-						  <option value="11">11</option>
-						  <option value="12">12</option>
-						  <option value="13">13</option>
-						  <option value="14">14</option>
-						  <option value="15">15</option>
-						  <option value="16">16</option>
-						  <option value="17">17</option>
-						  <option value="18">18</option>
-						  <option value="19">19</option>
-						  <option value="20">20</option>
-						  <option value="21">21</option>
-						  <option value="22">22</option>
-						  <option value="23">23</option>
-						  <option value="24">24</option>
-						  <option value="25">25</option>
-						  <option value="26">26</option>
-						  <option value="27">27</option>
-						  <option value="28">28</option>
-						  <option value="29">29</option>
-						  <option value="30">30</option>
-					</select>
-					<label for="app-time">Select a time:</label>
-					<select id="time-slot" required>
-						  <option value="">-- Select a time --</option>
-						  <option>10:00 AM</option>
-						  <option>10:30 AM</option>
-						  <option>11:00 AM</option>
-						  <option>11:30 AM</option>
-						  <option>12:00 PM</option>
-						  <option>12:30 PM</option>
-						  <option>1:00 PM</option>
-						  <option>1:30 PM</option>
-						  <option>2:00 PM</option>
-						  <option>2:30 PM</option>
-						  <option>3:00 PM</option>
-						  <option>3:30 PM</option>
-						  <option>4:00 PM</option>
-					</select>
-					<label for="date-button">Submit your appointment date:</label>
-					<button type="submit" id="date-button">Submit</button>
-				</form>`;
-				document.getElementById('date-form').addEventListener('submit', function(event) {
-				    event.preventDefault();
-				    this.reset();
-				  });
-				
-			break;
+		  contentDiv.innerHTML = `
+		    <h2>Need an appointment? Book here!</h2>
+		    <section aria-labelledby="notice-time">
+		      <h3 id="notice-time">Notice</h3>
+		      <p>Appointment can be booked between the hours of 10 AM and 4 PM.</p>
+		    </section>
+		    <p>Please enter the date of your appointment.</p>
+		    <form id="date-form" novalidate>
+		      <label for="app-month">Select a month:</label>
+		      <select id="app-month" required>
+		        <option value="">-- Select a month --</option>
+		        <option">1</option>
+		        <option>2</option>
+		        <option>3</option>
+		        <option>4</option>
+		        <option>5</option>
+		        <option>6</option>
+		        <option>7</option>
+		        <option>8</option>
+		        <option>9</option>
+		        <option>10</option>
+		        <option>11</option>
+		        <option>12</option>
+		      </select>
+		      <span id="month-error" aria-live="polite"></span>
+		
+		      <label for="app-day">Select a day:</label>
+		      <select id="app-day" required>
+		        <option value="">-- Select a day --</option>
+		        <option value="1">1</option>
+		        <option value="2">2</option>
+		        <option value="3">3</option>
+		        <option value="4">4</option>
+		        <option value="5">5</option>
+		        <option value="6">6</option>
+		        <option value="7">7</option>
+		        <option value="8">8</option>
+		        <option value="9">9</option>
+		        <option value="10">10</option>
+		        <option value="11">11</option>
+		        <option value="12">12</option>
+		        <option value="13">13</option>
+		        <option value="14">14</option>
+		        <option value="15">15</option>
+		        <option value="16">16</option>
+		        <option value="17">17</option>
+		        <option value="18">18</option>
+		        <option value="19">19</option>
+		        <option value="20">20</option>
+		        <option value="21">21</option>
+		        <option value="22">22</option>
+		        <option value="23">23</option>
+		        <option value="24">24</option>
+		        <option value="25">25</option>
+		        <option value="26">26</option>
+		        <option value="27">27</option>
+		        <option value="28">28</option>
+		        <option value="29">29</option>
+		        <option value="30">30</option>
+		      </select>
+		      <span id="day-error" class="error-message" aria-live="polite"></span>
+		
+		      <label for="time-slot">Select a time:</label>
+		      <select id="time-slot" required>
+		        <option value="">-- Select a time --</option>
+		        <option value="10:00 AM">10:00 AM</option>
+		        <option value="10:30 AM">10:30 AM</option>
+		        <option value="11:00 AM">11:00 AM</option>
+		        <option value="11:30 AM">11:30 AM</option>
+		        <option value="12:00 PM">12:00 PM</option>
+		        <option value="12:30 PM">12:30 PM</option>
+		        <option value="1:00 PM">1:00 PM</option>
+		        <option value="1:30 PM">1:30 PM</option>
+		        <option value="2:00 PM">2:00 PM</option>
+		        <option value="2:30 PM">2:30 PM</option>
+		        <option value="3:00 PM">3:00 PM</option>
+		        <option value="3:30 PM">3:30 PM</option>
+		        <option value="4:00 PM">4:00 PM</option>
+		      </select>
+		      <span id="time-error" class="error-message" aria-live="polite"></span>
+		
+		      <button type="submit" id="date-button">Submit</button>
+		    </form>`;
+		
+		  document.getElementById('date-form').addEventListener('submit', function (event) {
+		    event.preventDefault();
+		
+		    const monthSelect = document.getElementById('app-month');
+		    const monthError = document.getElementById('month-error');
+		    const daySelect = document.getElementById('app-day');
+		    const dayError = document.getElementById('day-error');
+		    const timeSelect = document.getElementById('time-slot');
+		    const timeError = document.getElementById('time-error');
+		
+		    // Clear previous errors
+		    monthError.textContent = '';
+		    dayError.textContent = '';
+		    timeError.textContent = '';
+		
+		    let firstInvalidField = null;
+		
+		    // Validate in top-to-bottom form order (checks value === "")
+		    if (monthSelect.value === '') {
+		      monthError.textContent = 'Please select a month.';
+		      firstInvalidField = firstInvalidField || monthSelect;
+		    }
+		
+		    if (daySelect.value === '') {
+		      dayError.textContent = 'Please select a day.';
+		      firstInvalidField = firstInvalidField || daySelect;
+		    }
+		
+		    if (timeSelect.value === '') {
+		      timeError.textContent = 'Please select a time slot.';
+		      firstInvalidField = firstInvalidField || timeSelect;
+		    }
+		
+		    if (firstInvalidField) {
+		      firstInvalidField.focus();
+		    } else {
+		      this.reset();
+		      // Optional: trigger your confirmation modal here if used across views
+		    }
+		  });
+		  break;
 		case 'signup':
 			contentDiv.innerHTML = 
 				`<h2>Sign-up</h2> 
