@@ -92,6 +92,8 @@ function changeContent(page) {
 				<p>
 					Sign up here to take advantage of our news letters and prescription ordering service.
 				</p>
+				<span id="fname-error" aria-live="polite"></span>
+				<span id="lname-error" aria-live="polite"></span>
 				<span id="email-error" aria-live="polite"></span>
 				<span id="card-error" aria-live="polite"></span>
 				<form id="signup-form" novalidate>
@@ -100,9 +102,9 @@ function changeContent(page) {
 				<label for="l-name">Last name:</label> 
 				<input type="text" id="l-name" placeholder="Last Name" required>
 				<label for="email">Email:</label>
-				<span id="card-hint">Enter you email address</span>
-				<input type="email" id="email" placeholder="Your Email" required>
-				<label for="email">Health card number:</label> 
+				<span id="email-hint">Enter you email address</span>
+				<input type="email" id="email" placeholder="Your Email" aria-describedby="email-hint" required>
+				<label for="card-num">Health card number:</label> 
 				<span id="card-hint">Enter 10 digit health card number</span>
 				<input type="text" pattern="[0-9]{10}" id="card-num" placeholder="Health card number" aria-describedby="card-hint" required>
 				<button type="submit" id="sign-up-button">Sign-up</button> 
@@ -112,7 +114,7 @@ function changeContent(page) {
 		            <p>Thank you for signing up for our newsletter and prescription service.</p>
 		            <button type="button" id="close-modal">Close</button>
         		</dialog>`;
-			const modal = document.getElementById('success-modal');
+			const modal = document.getElementById('submit-modal');
 		    const closeButton = document.getElementById('close-modal');
 		
 		    closeButton.addEventListener('click', function() {
@@ -126,11 +128,28 @@ function changeContent(page) {
 			    const emailError = document.getElementById('email-error');
 			    const cardInput = document.getElementById('card-num');
 			    const cardError = document.getElementById('card-error');
+				const fNameInput = document.getElementById('f-name');
+				const fNameError = document.getElementById('fname-error');
+				const lNameInput = document.getElementById('l-name');
+				const lNameError = document.getElementById('lname-error');
 			
 			    emailError.textContent = '';
 			    cardError.textContent = '';
+				fNameError.textContent = '';
+				lNameError.textContent = '';
 			
 			    let isValid = true;
+				if (lNameInput.value.trim() === '') {
+				  lNameError.textContent = 'Please enter your last name. ';
+				  lNameInput.focus();
+				  isValid = false;
+				}
+				
+				if (fNameInput.value.trim() === '') {
+				  fNameError.textContent = 'Please enter your first name.';
+				  fNameInput.focus();
+				  isValid = false;
+				}
 			
 			    if (!cardInput.checkValidity()) {
 			      cardError.textContent = 'Please enter a valid 10 digit health card number.';
