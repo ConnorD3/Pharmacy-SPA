@@ -1,4 +1,6 @@
-function changeContent(page) {
+function changeContent(page, moveFocus = true) {
+	const pageTitles = { home: 'Home', appointment: 'Appointment', signup: 'Sign-up' };
+	if (!Object.prototype.hasOwnProperty.call(pageTitles, page)) page = 'home';
 	var contentDiv = document.getElementById('content');
 	switch (page) {
 		case 'appointment':
@@ -228,4 +230,49 @@ function changeContent(page) {
 			break;
 		
 	}
-}changeContent('home');
+
+	// Keep the page title, navigation state and keyboard focus in sync.
+	document.title = pageTitles[page] + ' | CrissCross Pharmacy';
+	document.querySelectorAll('nav a[data-page]').forEach(function (link) {
+		if (link.dataset.page === page) {
+			link.setAttribute('aria-current', 'page');
+		} else {
+			link.removeAttribute('aria-current');
+		}
+	});
+
+	const heading = contentDiv.querySelector('h2');
+	heading.id = 'view-heading';
+	heading.setAttribute('tabindex', '-1');
+	if (moveFocus) heading.focus();
+}
+
+// Use native links and fragment history for navigation between views.
+function pageFromHash() {
+	const page = window.location.hash.slice(1);
+	return ['home', 'appointment', 'signup'].includes(page) ? page : null;
+}
+
+document.querySelectorAll('a[data-page]').forEach(function (link) {
+	link.addEventListener('click', function (event) {
+		if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+			event.metaKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		const page = link.dataset.page;
+		if (window.location.hash !== '#' + page) {
+			history.pushState(null, '', '#' + page);
+		}
+		changeContent(page);
+	});
+});
+
+window.addEventListener('popstate', function () {
+	changeContent(pageFromHash() || 'home');
+});
+
+document.querySelector('.skip-link').addEventListener('click', function (event) {
+	event.preventDefault();
+	document.getElementById('view-heading').focus();
+});
+
+changeContent(pageFromHash() || 'home', false);
