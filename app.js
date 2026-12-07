@@ -87,6 +87,7 @@ function changeContent(page, moveFocus = true) {
 		      <span id="time-error" class="error-message" aria-live="polite"></span>
 		
 		      <button type="submit" id="date-button">Submit</button>
+			  <p id="appointment-success" role="status"></p>
 		    </form>`;
 		
 		  document.getElementById('date-form').addEventListener('submit', function (event) {
@@ -126,7 +127,8 @@ function changeContent(page, moveFocus = true) {
 		      firstInvalidField.focus();
 		    } else {
 		      this.reset();
-		      // Optional: trigger your confirmation modal here if used across views
+		      document.getElementById('appointment-success').textContent =
+  'Your appointment has been successfully booked.';
 		    }
 		  });
 		  break;
