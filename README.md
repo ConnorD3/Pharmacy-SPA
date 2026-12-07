@@ -28,3 +28,5 @@
 5. To access sign-up page in an alternative way:
    1. With any page of the SPA open, press tab until focus moves to the sign-up link in the page footer
    2. Press enter and follow same steps to sign up aas above
+6. In the event of an incorrect entry in either the appointment or sign-up forms, focus will be moved to the necessary field. Once corrected press tab until focus is returned to the respective submit button and press enter
+7. Repeat process until all fields pass validation
