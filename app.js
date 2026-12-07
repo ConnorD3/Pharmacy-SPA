@@ -219,7 +219,7 @@ function changeContent(page) {
 				<h2>
 					Welcome to CrissCross Pharmacy!
 				</h2>
-				<img src="ccpharm.png">
+				<img src="ccpharm.png" alt="CrissCross Pharmacy logo">
 				<p>
 					Please explore our various services and offerings:
 				</p>
