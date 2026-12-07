@@ -349,3 +349,21 @@ footer a:focus-visible {
     animation: none !important;
   }
 }
+
+/* ---------- Skip navigation ---------- */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--green-dark);
+  font-weight: 600;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  transform: none;
+}

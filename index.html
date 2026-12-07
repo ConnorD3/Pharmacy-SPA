@@ -9,6 +9,7 @@
 </head>
 <body>
 	<div id="app">
+		<a class="skip-link" href="#content">Skip to main content</a>
 		<header>
 			<h1>
 				CrissCross Pharmacy
@@ -20,20 +21,17 @@
 		<nav>
 			<ul>
 				<li>
-					<a href="#" onclick=
-					"changeContent('home'); return false;">
+					<a href="#home" data-page="home">
 						Home
 					</a>
 				</li>
 				<li>
-					<a href="#" onclick=
-					"changeContent('appointment')">
+					<a href="#appointment" data-page="appointment">
 						Appointment
 					</a>
 				</li>
 				<li>
-					<a href="#" onclick=
-					"changeContent('signup')">
+					<a href="#signup" data-page="signup">
 						Sign-up
 					</a>
 				</li>
@@ -58,7 +56,7 @@
              <h2>Address</h2>
                 <p>1987 Baxter St. Ottawa, ON. K1M 1M1</p>
 				<p>Sign-up to our patient list to access our many great services:
-					<a href="#" onclick="changeContent('signup')">Sign-up</a></p>
+					<a href="#signup" data-page="signup">Sign-up</a></p>
 		</footer>
 	</div>
 	<script src="app.js"></script>
